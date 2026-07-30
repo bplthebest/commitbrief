@@ -1,0 +1,74 @@
+{
+  "name": "commitbrief",
+  "displayName": "CommitBrief",
+  "description": "Turn your git log into a clean, manager-readable status update. Rule-based, offline, zero dependencies.",
+  "version": "0.1.0",
+  "publisher": "biswa-lenka",
+  "author": "Biswa Lenka <biswa.prakash@outlook.com>",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "standup",
+    "status update",
+    "report",
+    "summary"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commitbrief.generate",
+        "title": "CommitBrief: Generate Status Update"
+      },
+      {
+        "command": "commitbrief.copyToClipboard",
+        "title": "CommitBrief: Generate Status Update to Clipboard"
+      }
+    ],
+    "configuration": {
+      "title": "CommitBrief",
+      "properties": {
+        "commitbrief.days": {
+          "type": "number",
+          "default": 7,
+          "minimum": 1,
+          "maximum": 90,
+          "description": "How many days back to include in the status update."
+        },
+        "commitbrief.onlyMine": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only include your own commits (matched by git user.email)."
+        },
+        "commitbrief.includeStats": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include commit/file/line-change stats at the top of the update."
+        },
+        "commitbrief.includeMerges": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include merge commits."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node test/run-tests.js",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
